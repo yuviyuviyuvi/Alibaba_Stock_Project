@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alibaba Stock Analysis Dashboard</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, opacity 0.6s;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        .chart-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 16px 32px -4px rgb(0 0 0 / 0.12), 0 4px 8px -4px rgb(0 0 0 / 0.08);
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .gradient-header {
+            background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%);
+        }
+        .gradient-card {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0e7ff 100%);
+        }
+        .section-divider {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4 0%, #6366f1 100%);
+            margin: 2.5rem 0 2rem 0;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Hero Header Section -->
+    <header class="gradient-header shadow-md">
+        <div class="container mx-auto px-6 py-12 text-center flex flex-col items-center justify-center">
+            <div class="flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m-4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white drop-shadow-lg">Alibaba (BABA) Stock Analysis</h1>
+            </div>
+            <p class="mt-2 text-lg text-cyan-100 font-medium">A comprehensive, interactive, and beautiful visual dashboard</p>
+        </div>
+    </header>
+
+    <!-- Dataset Information Section -->
+    <section class="bg-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        Dataset Overview
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <h3 class="font-semibold text-gray-700">Time Period</h3>
+                            </div>
+                            <p class="text-gray-600">Historical data spanning multiple years of Alibaba's trading performance</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                                <h3 class="font-semibold text-gray-700">Data Points</h3>
+                            </div>
+                            <p class="text-gray-600">Daily OHLCV (Open, High, Low, Close, Volume) data points</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                <h3 class="font-semibold text-gray-700">Analysis Features</h3>
+                            </div>
+                            <p class="text-gray-600">Technical indicators, volatility analysis, and forecasting models</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <h3 class="font-semibold text-gray-700">Data Quality</h3>
+                            </div>
+                            <p class="text-gray-600">Clean, validated market data from reliable financial sources</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3z" />
+                                </svg>
+                                <h3 class="font-semibold text-gray-700">Market Coverage</h3>
+                            </div>
+                            <p class="text-gray-600">NYSE-listed Alibaba Group Holding Limited (BABA) stock data</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                                <h3 class="font-semibold text-gray-700">Update Frequency</h3>
+                            </div>
+                            <p class="text-gray-600">Daily market data updates reflecting real-time trading activity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Main Content Grid -->
+    <main class="container mx-auto p-4 md:p-8 flex flex-col gap-8">
+        <!-- Card 1: Stock Price Trend -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 8-8" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Stock Price Trend</h2>
+                </div>
+                <img src="{{ url_for('static', filename='stock_price_trend.png') }}" 
+                     alt="Stock Price Trend Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 2: Moving Averages -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3z" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Moving Averages (SMA)</h2>
+                </div>
+                <img src="{{ url_for('static', filename='moving_averages.png') }}" 
+                     alt="Moving Averages Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 3: Daily Returns -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6a2 2 0 012-2h2a2 2 0 012 2v6" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Daily Returns</h2>
+                </div>
+                <img src="{{ url_for('static', filename='daily_returns.png') }}" 
+                     alt="Daily Returns Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 4: Cumulative Returns -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Cumulative Returns</h2>
+                </div>
+                <img src="{{ url_for('static', filename='cumulative_returns.png') }}" 
+                     alt="Cumulative Returns Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 5: Rolling Volatility -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m-4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">20-Day Rolling Volatility</h2>
+                </div>
+                <img src="{{ url_for('static', filename='rolling_volatility.png') }}" 
+                     alt="Rolling Volatility Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 6: Drawdown Analysis -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Drawdown Analysis</h2>
+                </div>
+                <img src="{{ url_for('static', filename='drawdown.png') }}" 
+                     alt="Drawdown Analysis Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 7: Correlation Matrix -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Correlation Matrix</h2>
+                </div>
+                <img src="{{ url_for('static', filename='correlation_matrix.png') }}" 
+                     alt="Correlation Matrix Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 8: Volume Trend -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16V8m4 8v-4m4 4v-2" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Volume vs. Price</h2>
+                </div>
+                <img src="{{ url_for('static', filename='volume_trend.png') }}" 
+                     alt="Volume Trend Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 9: VWAP -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-700 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M3 6h18M3 18h18" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">10-Day VWAP</h2>
+                </div>
+                <img src="{{ url_for('static', filename='vwap.png') }}" 
+                     alt="VWAP Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 10: Linear Regression Forecast -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 8-8" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">Linear Regression Forecast</h2>
+                </div>
+                <img src="{{ url_for('static', filename='linear_regression.png') }}" 
+                     alt="Linear Regression Forecast Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+        <!-- Card 11: ARIMA Forecast -->
+        <div class="chart-card gradient-card bg-white rounded-2xl shadow-xl overflow-hidden w-full">
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-fuchsia-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+                    <h2 class="text-xl font-semibold text-gray-800">ARIMA Forecast</h2>
+                </div>
+                <img src="{{ url_for('static', filename='arima_forecast.png') }}" 
+                     alt="ARIMA Forecast Chart" 
+                     class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+    </main>
+
+    <hr class="section-divider">
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-white">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500 flex flex-col md:flex-row items-center justify-center gap-2">
+            <p>&copy; 2024 Stock Analysis Dashboard. All Rights Reserved.</p>
+            <span class="mx-2">|</span>
+            <a href="https://github.com/your-github-repo" target="_blank" class="text-indigo-500 hover:underline flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.931 0-1.31.468-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.984-.399 3.003-.404 1.018.005 2.046.138 3.006.404 2.289-1.553 3.295-1.23 3.295-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.804 5.624-5.475 5.921.43.372.823 1.104.823 2.226 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 21.796 24 17.299 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
+        </div>
+    </footer>
+
+    <script>
+      feather.replace();
+    </script>
+</body>
+</html>
